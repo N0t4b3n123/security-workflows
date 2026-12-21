@@ -1,0 +1,20 @@
+name: Security Checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    name: Security Checks
+    uses: N0t4b3n123/security-workflows/.github/workflows/security.yml@main
+    permissions:
+      contents: read
